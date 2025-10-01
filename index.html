@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Aprendo Click — Mouse y Teclado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to bottom, #e3f2fd, #ffffff);
+            padding: 30px;
+            font-size: 18px;
+            color: #34495e;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #003049;
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+        .tarjeta {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 900px;
+        }
+        .instrucciones {
+            background: #fcf8e3;
+            border-left: 6px solid #f1c40f;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .ejercicio {
+            background: #f9f9f9;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .zona-arrastre {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .item {
+            width: 100px;
+            height: 100px;
+            background: #4ecdc4;
+            color: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .item:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .canasta {
+            width: 180px;
+            height: 180px;
+            background: #d4edda;
+            border: 3px dashed #28a745;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #218838;
+            transition: background 0.3s;
+        }
+        .canasta.correcta {
+            background: #c3e6cb;
+            border-color: #1e7e34;
+        }
+        input {
+            padding: 12px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+            width: 70%;
+            max-width: 300px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .resultado {
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.3em;
+            transition: all 0.4s ease-in-out;
+            min-height: 30px;
+        }
+        .verde { color: #2ecc71; }
+        .rojo { color: #e74c3c; }
+        .boton {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 28px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background 0.3s, transform 0.1s;
+        }
+        .boton:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        .boton:active {
+            transform: translateY(0);
+        }
+        .boton-reiniciar {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 28px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .boton-reiniciar:hover {
+            background: #c0392b;
+        }
+        .controles {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎓 Aprendo Click — Mouse y Teclado</h1>
+    <div class="controles">
+        <button class="boton" onclick="leerInstrucciones('mouse')">🔊 Instrucciones Mouse</button>
+        <button class="boton" onclick="leerInstrucciones('teclado')">🔊 Instrucciones Teclado</button>
+        <label>Ajustar letra: 
+            <input type="range" min="16" max="28" value="18" onchange="document.body.style.fontSize=this.value+'px'">
+        </label>
+        <button class="boton-reiniciar" onclick="reiniciarEjercicios()">🔄 Reiniciar Ejercicios</button>
+    </div>
+    <div class="tarjeta">
+        <div class="instrucciones">
+            <h2>📖 Instrucciones para el Mouse</h2>
+            <p>Aprenderás a arrastrar, hacer clic y doble clic.</p>
+            <ol>
+                <li>Usa el clic izquierdo para seleccionar objetos.</li>
+                <li>Mantén presionado y arrastra hasta la canasta.</li>
+                <li>Prueba también hacer doble clic izquierdo en los botones.</li>
+            </ol>
+        </div>
+        <div class="ejercicio" id="ej1">
+            <h2>Ejercicio 1: Arrastra las frutas a la canasta 🍎🍌🍊</h2>
+            <div class="zona-arrastre" id="frutas-container">
+                <div class="item" draggable="true" ondragstart="drag(event)" id="f1">🍎</div>
+                <div class="item" draggable="true" ondragstart="drag(event)" id="f2">🍌</div>
+                <div class="item" draggable="true" ondragstart="drag(event)" id="f3">🍊</div>
+                <div class="canasta" ondrop="drop(event,'ej1')" ondragover="allowDrop(event)" id="target1">Canasta</div>
+            </div>
+            <div class="resultado" id="res-ej1"></div>
+        </div>
+        <div class="ejercicio" id="ej2">
+            <h2>Ejercicio 2: Haz doble clic en el botón</h2>
+            <button class="boton" ondblclick="marcarDobleClic('ej2')">Haz doble clic aquí</button>
+            <div class="resultado" id="res-ej2"></div>
+        </div>
+    </div>
+    <div class="tarjeta">
+        <div class="instrucciones">
+            <h2>📖 Instrucciones para el Teclado</h2>
+            <ol>
+                <li>Haz clic en la caja de texto para escribir.</li>
+                <li>Presiona el botón Enter, lo puedes divisar en el teclado como una tecla más grande y una flecha "↵".</li>
+                <li>Usa Shift para escribir mayúsculas, se puede llamar también "Mayús" y se encuentra en el lado inferior izquierdo del teclado.</li>
+                <li>Usa Backspace para borrar, se encuentra en la parte superior derecha del teclado con una flecha en el centro "←".</li>
+            </ol>
+        </div>
+        <div class="ejercicio" id="ej3">
+            <h2>Ejercicio 3: Escribe tu nombre</h2>
+            <input type="text" id="resp1" onkeypress="if(event.key==='Enter'){marcarEjercicio('resp1','ej3');}">
+            <button class="boton" onclick="marcarEjercicio('resp1','ej3')">Enter ↵</button>
+            <div class="resultado" id="res-ej3"></div>
+        </div>
+        <div class="ejercicio" id="ej4">
+            <h2>Ejercicio 4: Escribe la frase “Hola Mundo”</h2>
+            <input type="text" id="resp2" onkeypress="if(event.key==='Enter'){validarPalabra('resp2','Hola Mundo','ej4');}">
+            <button class="boton" onclick="validarPalabra('resp2','Hola Mundo','ej4')">Enter ↵</button>
+            <div class="resultado" id="res-ej4"></div>
+        </div>
+        <div class="ejercicio" id="ej5">
+            <h2>Ejercicio 5: Escribe lo que quieras</h2>
+            <input type="text" id="resp3" onkeypress="if(event.key==='Enter'){marcarEjercicio('resp3','ej5');}">
+            <button class="boton" onclick="marcarEjercicio('resp3','ej5')">Enter ↵</button>
+            <div class="resultado" id="res-ej5"></div>
+        </div>
+    </div>
+    <div class="tarjeta">
+        <h2>Resultado final</h2>
+        <div class="resultado" id="final">ℹ️ Aún no has completado todos los ejercicios.</div>
+    </div>
+    <script>
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev, ejId) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            const canasta = document.getElementById(ev.target.id);
+            if (canasta.classList.contains('canasta')) {
+                canasta.appendChild(draggedElement);
+                document.getElementById(ejId).dataset.done = "true";
+                document.getElementById("res-" + ejId).innerHTML = "✅ <span class='verde'>¡Muy bien, fruta en la canasta!</span>";
+                canasta.classList.add('correcta');
+                checkFinal();
+            }
+        }
+        function marcarDobleClic(ejId) {
+            document.getElementById(ejId).dataset.done = "true";
+            document.getElementById("res-" + ejId).innerHTML = "✅ <span class='verde'>¡Correcto! Has hecho doble clic.</span>";
+            checkFinal();
+        }
+        function marcarEjercicio(inputId, ejId) {
+            const val = document.getElementById(inputId).value.trim();
+            if (val.length > 0) {
+                document.getElementById(ejId).dataset.done = "true";
+                document.getElementById("res-" + ejId).innerHTML = "✅ <span class='verde'>¡Correcto!</span>";
+            } else {
+                document.getElementById(ejId).dataset.done = "false";
+                document.getElementById("res-" + ejId).innerHTML = "❌ <span class='rojo'>Debes escribir algo.</span>";
+            }
+            checkFinal();
+        }
+        function validarPalabra(inputId, expected, ejId) {
+            const val = document.getElementById(inputId).value.trim();
+            if (val.toLowerCase() === expected.toLowerCase()) {
+                document.getElementById(ejId).dataset.done = "true";
+                document.getElementById("res-" + ejId).innerHTML = "✅ <span class='verde'>¡Muy bien!</span>";
+            } else {
+                document.getElementById(ejId).dataset.done = "false";
+                document.getElementById("res-" + ejId).innerHTML = "❌ <span class='rojo'>Debe ser exactamente '" + expected + "'.</span>";
+            }
+            checkFinal();
+        }
+        function checkFinal() {
+            const ids = ["ej1", "ej2", "ej3", "ej4", "ej5"];
+            let correct = true;
+            for (let id of ids) {
+                const element = document.getElementById(id);
+                if (element && element.dataset.done !== "true") {
+                    correct = false;
+                    break;
+                }
+            }
+            const finalResult = document.getElementById("final");
+            if (correct) {
+                finalResult.innerHTML = "🎉 <span class='verde'>¡Excelente! Completaste todos los ejercicios correctamente.</span>";
+            } else {
+                finalResult.innerHTML = "ℹ️ <span class='rojo'>Sigue practicando para completar todos los ejercicios.</span>";
+            }
+        }
+        function reiniciarEjercicios() {
+            const ids = ["ej1", "ej2", "ej3", "ej4", "ej5"];
+            ids.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.dataset.done = "false";
+                }
+                const result = document.getElementById(`res-${id}`);
+                if (result) {
+                    result.innerHTML = "";
+                }
+            });
+            // Resetear inputs de texto
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => input.value = "");
+            // Resetear canasta de frutas
+            const canasta = document.getElementById("target1");
+            const frutasContainer = document.getElementById("frutas-container");
+            const frutas = canasta.querySelectorAll('.item');
+            frutas.forEach(fruta => frutasContainer.insertBefore(fruta, canasta));
+            canasta.classList.remove('correcta');
+            // Restablecer mensaje final
+            document.getElementById("final").innerHTML = "ℹ️ <span class='rojo'>Sigue practicando para completar todos los ejercicios.</span>";
+        }
+        function leerInstrucciones(tipo) {
+            let texto = "";
+            if (tipo === "mouse") {
+                texto = "Aprenderás a usar el mouse: arrastra objetos, haz clic y doble clic. 1 Usa el clic izquierdo para seleccionar objetos. 2 Mantén presionado y arrastra hasta la canasta. 3 Prueba también hacer doble clic izquierdo en los botones";
+            } else {
+                texto = "Aprenderás a usar el teclado: escribir, usar Enter, mayúsculas y borrar. 1 Haz clic en la caja de texto para escribir 2 Presiona el botón Enter, lo puedes divisar en el teclado como una tecla más grande y una flecha ↵. 3 Usa Shift para escribir mayúsculas, se puede llamar también Mayús y se encuentra en el lado inferior izquierdo del teclado. 4 Usa Backspace para borrar, se encuentra en la parte superior derecha del teclado con una flecha en el centro.";
+            }
+            let speech = new SpeechSynthesisUtterance(texto);
+            speech.lang = "es-ES";
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</body>
+</html>
